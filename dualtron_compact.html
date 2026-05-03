@@ -1,0 +1,281 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#060810;color:#E8EEFF;font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:#0C1120;border-bottom:1px solid #0D1833;}
+.logo{font-size:1.3rem;font-weight:900;letter-spacing:3px;}
+.logo span{color:#1A6EFF;}
+.nav-links{display:flex;gap:1.2rem;list-style:none;}
+.nav-links a{color:#5A6A90;text-decoration:none;font-size:0.8rem;}
+.nav-cta{background:#1A6EFF;color:#fff;border:none;padding:6px 14px;border-radius:5px;font-size:0.8rem;cursor:pointer;}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;padding:30px 20px;align-items:center;gap:20px;background:linear-gradient(135deg,#060810 55%,#0a1428);}
+.tag{display:inline-flex;align-items:center;gap:5px;background:rgba(26,110,255,0.12);border:1px solid rgba(26,110,255,0.3);padding:4px 10px;border-radius:4px;font-size:0.65rem;color:#4D8FFF;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+.dot{width:6px;height:6px;border-radius:50%;background:#1A6EFF;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+h1{font-size:1.9rem;font-weight:900;line-height:1.1;margin-bottom:10px;}
+h1 .bl{color:#1A6EFF;}
+.sub{color:#4A5570;font-size:0.82rem;line-height:1.6;margin-bottom:16px;max-width:340px;}
+.btns{display:flex;gap:10px;}
+.bp{background:#1A6EFF;color:#fff;border:none;padding:9px 18px;border-radius:6px;font-size:0.82rem;cursor:pointer;font-weight:500;}
+.bg{background:transparent;color:#E8EEFF;border:1px solid #1A2540;padding:9px 18px;border-radius:6px;font-size:0.82rem;cursor:pointer;}
+
+.vis{display:flex;justify-content:center;align-items:center;position:relative;}
+.ring{width:280px;height:280px;border-radius:50%;background:#0C1120;border:1px solid #0D1833;display:flex;align-items:center;justify-content:center;position:relative;}
+.spin{position:absolute;inset:-2px;border-radius:50%;border:2px solid transparent;border-top-color:#1A6EFF;border-right-color:rgba(26,110,255,0.3);animation:sp 3s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg)}}
+.chip{position:absolute;background:#0C1120;border:1px solid #1A2540;border-radius:7px;padding:6px 10px;}
+.chip.tr{top:10px;right:-15px;}
+.chip.bl{bottom:15px;left:-15px;}
+.cl{font-size:0.6rem;color:#4A5570;text-transform:uppercase;letter-spacing:1px;}
+.cv{font-size:1.1rem;font-weight:700;color:#4D8FFF;}
+
+.strip{background:#0C1120;border-top:1px solid #0D1833;border-bottom:1px solid #0D1833;padding:12px 20px;display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;}
+.si{text-align:center;}
+.sn{font-size:1.1rem;font-weight:700;color:#1A6EFF;}
+.st{font-size:0.65rem;color:#4A5570;}
+
+.feats{padding:30px 20px;}
+.slbl{font-size:0.65rem;color:#1A6EFF;letter-spacing:3px;text-transform:uppercase;margin-bottom:5px;}
+.sttl{font-size:1.4rem;font-weight:900;margin-bottom:18px;}
+.grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
+.fc{background:#0C1120;border:1px solid #0D1833;border-radius:9px;padding:14px;}
+.fc:hover{border-color:#1A6EFF;}
+.fi{font-size:1rem;margin-bottom:8px;}
+.fc h3{font-size:0.82rem;font-weight:600;margin-bottom:4px;}
+.fc p{font-size:0.72rem;color:#4A5570;line-height:1.5;}
+
+.models{padding:30px 20px;background:#0C1120;border-top:1px solid #0D1833;}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px;}
+.mc{background:#060810;border:1px solid #0D1833;border-radius:11px;overflow:hidden;transition:transform 0.2s;}
+.mc:hover{transform:translateY(-3px);border-color:rgba(26,110,255,0.4);}
+.mc.feat{border-color:#1A6EFF;}
+.mt{padding:5px 14px;background:rgba(26,110,255,0.08);border-bottom:1px solid #0D1833;font-size:0.62rem;color:#4D8FFF;letter-spacing:1.5px;text-transform:uppercase;}
+.mv{padding:14px;display:flex;justify-content:center;background:#111827;}
+.mi{padding:12px 14px 14px;}
+.mn{font-size:0.92rem;font-weight:700;margin-bottom:3px;letter-spacing:0.5px;}
+.mt2{font-size:0.7rem;color:#4A5570;margin-bottom:8px;}
+.mp{font-size:1.4rem;font-weight:700;color:#1A6EFF;margin-bottom:8px;}
+.sp{display:flex;justify-content:space-between;font-size:0.7rem;padding-bottom:4px;border-bottom:1px solid #0D1833;}
+.sp:last-child{border:none;}
+.sk{color:#4A5570;}
+.mbtn{width:100%;margin-top:10px;padding:7px;background:transparent;border:1px solid #1A2540;border-radius:5px;color:#4D8FFF;font-size:0.78rem;cursor:pointer;}
+.mbtn:hover{background:rgba(26,110,255,0.1);border-color:#1A6EFF;}
+.mc.feat .mbtn{background:#1A6EFF;color:#fff;border-color:#1A6EFF;}
+
+footer{border-top:1px solid #0D1833;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:0.72rem;}
+.fl{font-weight:900;font-size:1rem;letter-spacing:2px;}
+.fl span{color:#1A6EFF;}
+.fc2{color:#2A3550;}
+.flinks{display:flex;gap:12px;}
+.flinks a{color:#2A3550;text-decoration:none;}
+</style>
+
+<nav>
+  <div class="logo">DUAL<span>TRON</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Modèles</a></li>
+    <li><a href="#">Performances</a></li>
+    <li><a href="#">Technologie</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Acheter</button>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="tag"><span class="dot"></span> Trottinettes électriques premium</div>
+    <h1>LA RÉFÉRENCE<br><span class="bl">DUALTRON</span><br>EN FRANCE</h1>
+    <p class="sub">Puissance, fiabilité et technologie de pointe. Faites pour ceux qui ne font aucun compromis.</p>
+    <div class="btns">
+      <button class="bp">Voir les modèles</button>
+      <button class="bg">Comparer</button>
+    </div>
+  </div>
+  <div class="vis">
+    <div class="ring">
+      <div class="spin"></div>
+      <svg width="210" height="200" viewBox="0 0 260 230" fill="none">
+        <circle cx="58" cy="198" r="28" stroke="#1A6EFF" stroke-width="5"/>
+        <circle cx="58" cy="198" r="14" stroke="#0D2860" stroke-width="3"/>
+        <circle cx="58" cy="198" r="5" fill="#1A6EFF"/>
+        <circle cx="193" cy="198" r="28" stroke="#1A6EFF" stroke-width="5"/>
+        <circle cx="193" cy="198" r="14" stroke="#0D2860" stroke-width="3"/>
+        <circle cx="193" cy="198" r="5" fill="#1A6EFF"/>
+        <rect x="54" y="186" width="143" height="19" rx="6" fill="#0C1120" stroke="#1A6EFF" stroke-width="2.5"/>
+        <rect x="72" y="190" width="62" height="11" rx="3" fill="#1A2540"/>
+        <rect x="74" y="192" width="20" height="7" rx="2" fill="#1A6EFF" opacity="0.6"/>
+        <line x1="80" y1="186" x2="80" y2="92" stroke="#1A6EFF" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="80" cy="148" r="8" fill="#0C1120" stroke="#1A6EFF" stroke-width="2.5"/>
+        <rect x="52" y="85" width="56" height="11" rx="5" fill="#1A2540" stroke="#1A6EFF" stroke-width="2"/>
+        <rect x="40" y="87" width="13" height="7" rx="3" fill="#222D50"/>
+        <rect x="107" y="87" width="13" height="7" rx="3" fill="#222D50"/>
+        <rect x="69" y="75" width="22" height="14" rx="3" fill="#0C1120" stroke="#1A6EFF" stroke-width="1.5"/>
+        <rect x="72" y="78" width="9" height="6" rx="1.5" fill="#1A6EFF" opacity="0.8"/>
+        <line x1="80" y1="186" x2="186" y2="130" stroke="#0D2860" stroke-width="6"/>
+        <line x1="80" y1="186" x2="186" y2="130" stroke="#1A6EFF" stroke-width="2.5" stroke-dasharray="7 5"/>
+        <line x1="188" y1="160" x2="193" y2="126" stroke="#1A6EFF" stroke-width="5" stroke-linecap="round"/>
+        <line x1="196" y1="160" x2="193" y2="126" stroke="#1A6EFF" stroke-width="5" stroke-linecap="round"/>
+        <rect x="184" y="122" width="16" height="7" rx="3" fill="#1A2540" stroke="#1A6EFF" stroke-width="1.5"/>
+        <ellipse cx="202" cy="172" rx="7" ry="5" fill="#1A6EFF" opacity="0.9"/>
+        <ellipse cx="202" cy="172" rx="4" ry="3" fill="#fff" opacity="0.4"/>
+        <rect x="55" y="168" width="9" height="20" rx="4" fill="#1A2540" stroke="#1A6EFF" stroke-width="1.5"/>
+      </svg>
+      <div class="chip tr"><div class="cl">Moteur</div><div class="cv">6720W</div></div>
+      <div class="chip bl"><div class="cl">Autonomie</div><div class="cv">120 km</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="si"><div class="sn">6720W</div><div class="st">Puissance crête</div></div>
+  <div class="si"><div class="sn">120 km</div><div class="st">Autonomie max</div></div>
+  <div class="si"><div class="sn">95 km/h</div><div class="st">Vitesse max</div></div>
+  <div class="si"><div class="sn">2 ans</div><div class="st">Garantie</div></div>
+  <div class="si"><div class="sn">IP55</div><div class="st">Protection eau</div></div>
+</div>
+
+<section class="feats">
+  <div class="slbl">Pourquoi Dualtron</div>
+  <div class="sttl">TECHNOLOGIE DE POINTE</div>
+  <div class="grid6">
+    <div class="fc"><div class="fi">⚡</div><h3>Double moteur</h3><p>Traction maximale sur tous les terrains.</p></div>
+    <div class="fc"><div class="fi">🔋</div><h3>Batterie LG/Samsung</h3><p>Autonomie longue durée et charge rapide.</p></div>
+    <div class="fc"><div class="fi">🛡️</div><h3>Freins hydrauliques</h3><p>Freinage précis même à grande vitesse.</p></div>
+    <div class="fc"><div class="fi">📱</div><h3>Écran couleur</h3><p>Vitesse, batterie et mode en un coup d'œil.</p></div>
+    <div class="fc"><div class="fi">🌧️</div><h3>IP55 waterproof</h3><p>Résiste à la pluie et aux projections.</p></div>
+    <div class="fc"><div class="fi">🔩</div><h3>Châssis renforcé</h3><p>Aluminium aéronautique ultra-rigide.</p></div>
+  </div>
+</section>
+
+<section class="models">
+  <div class="slbl">Gamme 2026</div>
+  <div class="sttl">NOS MODÈLES DUALTRON</div>
+  <div class="mg">
+    <div class="mc">
+      <div class="mt">Mobilité urbaine</div>
+      <div class="mv">
+        <svg width="130" height="105" viewBox="0 0 260 210" fill="none">
+          <circle cx="58" cy="183" r="26" stroke="#4D8FFF" stroke-width="4"/>
+          <circle cx="58" cy="183" r="12" stroke="#0D1833" stroke-width="2"/>
+          <circle cx="58" cy="183" r="4" fill="#4D8FFF"/>
+          <circle cx="192" cy="183" r="26" stroke="#4D8FFF" stroke-width="4"/>
+          <circle cx="192" cy="183" r="12" stroke="#0D1833" stroke-width="2"/>
+          <circle cx="192" cy="183" r="4" fill="#4D8FFF"/>
+          <rect x="55" y="173" width="140" height="16" rx="5" fill="#0C1120" stroke="#4D8FFF" stroke-width="2"/>
+          <line x1="78" y1="173" x2="78" y2="98" stroke="#4D8FFF" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="78" cy="143" r="7" fill="#0C1120" stroke="#4D8FFF" stroke-width="2"/>
+          <rect x="52" y="91" width="52" height="10" rx="5" fill="#1A2540" stroke="#4D8FFF" stroke-width="1.5"/>
+          <line x1="78" y1="173" x2="185" y2="126" stroke="#0D1833" stroke-width="4"/>
+          <line x1="78" y1="173" x2="185" y2="126" stroke="#4D8FFF" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="188" y1="157" x2="192" y2="126" stroke="#4D8FFF" stroke-width="4" stroke-linecap="round"/>
+          <line x1="194" y1="157" x2="192" y2="126" stroke="#4D8FFF" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="mi">
+        <div class="mn">DUALTRON MINI</div>
+        <div class="mt2">Compact et agile pour la ville</div>
+        <div class="mp">999 €</div>
+        <div class="sp"><span class="sk">Moteur</span><span>800W</span></div>
+        <div class="sp"><span class="sk">Autonomie</span><span>45 km</span></div>
+        <div class="sp"><span class="sk">Vitesse max</span><span>40 km/h</span></div>
+        <div class="sp"><span class="sk">Poids</span><span>13 kg</span></div>
+        <button class="mbtn">En savoir plus</button>
+      </div>
+    </div>
+
+    <div class="mc feat">
+      <div class="mt">⭐ Best-seller</div>
+      <div class="mv">
+        <svg width="140" height="115" viewBox="0 0 260 215" fill="none">
+          <circle cx="58" cy="188" r="28" stroke="#1A6EFF" stroke-width="5"/>
+          <circle cx="58" cy="188" r="14" stroke="#0D1833" stroke-width="2.5"/>
+          <circle cx="58" cy="188" r="5" fill="#1A6EFF"/>
+          <circle cx="195" cy="188" r="28" stroke="#1A6EFF" stroke-width="5"/>
+          <circle cx="195" cy="188" r="14" stroke="#0D1833" stroke-width="2.5"/>
+          <circle cx="195" cy="188" r="5" fill="#1A6EFF"/>
+          <rect x="54" y="177" width="145" height="19" rx="6" fill="#0C1120" stroke="#1A6EFF" stroke-width="2.5"/>
+          <rect x="72" y="181" width="62" height="11" rx="3" fill="#1A2540"/>
+          <rect x="74" y="183" width="20" height="7" rx="2" fill="#1A6EFF" opacity="0.65"/>
+          <line x1="80" y1="177" x2="80" y2="90" stroke="#1A6EFF" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="80" cy="146" r="8" fill="#0C1120" stroke="#1A6EFF" stroke-width="2.5"/>
+          <rect x="52" y="83" width="56" height="11" rx="5" fill="#1A2540" stroke="#1A6EFF" stroke-width="2"/>
+          <rect x="40" y="85" width="13" height="7" rx="3" fill="#222D50"/>
+          <rect x="107" y="85" width="13" height="7" rx="3" fill="#222D50"/>
+          <rect x="69" y="73" width="22" height="14" rx="3" fill="#0C1120" stroke="#1A6EFF" stroke-width="1.5"/>
+          <rect x="72" y="76" width="9" height="6" rx="1.5" fill="#1A6EFF" opacity="0.8"/>
+          <line x1="80" y1="177" x2="188" y2="126" stroke="#0D2860" stroke-width="6"/>
+          <line x1="80" y1="177" x2="188" y2="126" stroke="#1A6EFF" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <line x1="190" y1="160" x2="195" y2="126" stroke="#1A6EFF" stroke-width="5" stroke-linecap="round"/>
+          <line x1="198" y1="160" x2="195" y2="126" stroke="#1A6EFF" stroke-width="5" stroke-linecap="round"/>
+          <rect x="186" y="122" width="16" height="7" rx="3" fill="#1A2540" stroke="#1A6EFF" stroke-width="1.5"/>
+          <ellipse cx="204" cy="168" rx="7" ry="5" fill="#1A6EFF" opacity="0.9"/>
+          <ellipse cx="204" cy="168" rx="4" ry="3" fill="#fff" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="mi">
+        <div class="mn">DUALTRON THUNDER 2</div>
+        <div class="mt2">La référence performance</div>
+        <div class="mp">2 690 €</div>
+        <div class="sp"><span class="sk">Moteur</span><span>5040W</span></div>
+        <div class="sp"><span class="sk">Autonomie</span><span>90 km</span></div>
+        <div class="sp"><span class="sk">Vitesse max</span><span>80 km/h</span></div>
+        <div class="sp"><span class="sk">Poids</span><span>45 kg</span></div>
+        <button class="mbtn">Commander</button>
+      </div>
+    </div>
+
+    <div class="mc">
+      <div class="mt">Ultime</div>
+      <div class="mv">
+        <svg width="140" height="115" viewBox="0 0 260 215" fill="none">
+          <circle cx="55" cy="188" r="30" stroke="#4D8FFF" stroke-width="5"/>
+          <circle cx="55" cy="188" r="15" stroke="#0D1833" stroke-width="3"/>
+          <circle cx="55" cy="188" r="6" fill="#4D8FFF"/>
+          <circle cx="198" cy="188" r="30" stroke="#4D8FFF" stroke-width="5"/>
+          <circle cx="198" cy="188" r="15" stroke="#0D1833" stroke-width="3"/>
+          <circle cx="198" cy="188" r="6" fill="#4D8FFF"/>
+          <rect x="51" y="176" width="150" height="20" rx="7" fill="#0C1120" stroke="#4D8FFF" stroke-width="3"/>
+          <rect x="70" y="180" width="72" height="12" rx="3" fill="#1A2540"/>
+          <rect x="72" y="182" width="26" height="8" rx="2" fill="#4D8FFF" opacity="0.65"/>
+          <line x1="80" y1="176" x2="80" y2="86" stroke="#4D8FFF" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="80" cy="143" r="10" fill="#0C1120" stroke="#4D8FFF" stroke-width="3"/>
+          <rect x="49" y="78" width="62" height="12" rx="6" fill="#1A2540" stroke="#4D8FFF" stroke-width="2"/>
+          <rect x="36" y="80" width="14" height="8" rx="3" fill="#222D50"/>
+          <rect x="110" y="80" width="14" height="8" rx="3" fill="#222D50"/>
+          <rect x="67" y="67" width="26" height="16" rx="3" fill="#0C1120" stroke="#4D8FFF" stroke-width="2"/>
+          <rect x="70" y="70" width="12" height="7" rx="2" fill="#4D8FFF" opacity="0.8"/>
+          <line x1="80" y1="176" x2="190" y2="122" stroke="#0D2860" stroke-width="7"/>
+          <line x1="80" y1="176" x2="190" y2="122" stroke="#4D8FFF" stroke-width="3" stroke-dasharray="7 5"/>
+          <line x1="192" y1="158" x2="198" y2="122" stroke="#4D8FFF" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="202" y1="158" x2="198" y2="122" stroke="#4D8FFF" stroke-width="5.5" stroke-linecap="round"/>
+          <rect x="189" y="118" width="18" height="8" rx="3" fill="#1A2540" stroke="#4D8FFF" stroke-width="2"/>
+          <ellipse cx="208" cy="166" rx="8" ry="6" fill="#4D8FFF" opacity="0.9"/>
+          <ellipse cx="208" cy="166" rx="5" ry="3.5" fill="#fff" opacity="0.4"/>
+          <rect x="50" y="158" width="10" height="20" rx="4" fill="#1A2540" stroke="#4D8FFF" stroke-width="1.5"/>
+          <rect x="194" y="156" width="10" height="20" rx="4" fill="#1A2540" stroke="#4D8FFF" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="mi">
+        <div class="mn">DUALTRON X2</div>
+        <div class="mt2">Le sommet de la gamme</div>
+        <div class="mp">5 990 €</div>
+        <div class="sp"><span class="sk">Moteur</span><span>2 × 3360W</span></div>
+        <div class="sp"><span class="sk">Autonomie</span><span>120 km</span></div>
+        <div class="sp"><span class="sk">Vitesse max</span><span>95 km/h</span></div>
+        <div class="sp"><span class="sk">Poids</span><span>55 kg</span></div>
+        <button class="mbtn">En savoir plus</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">DUAL<span>TRON</span></div>
+  <div class="fc2">© 2026 Dualtron France. Tous droits réservés.</div>
+  <div class="flinks">
+    <a href="#">Mentions légales</a>
+    <a href="#">CGV</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
